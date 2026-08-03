@@ -1,0 +1,6 @@
+path: C:/Users/asus/Documents/GitHub/Projects/cv/3/dataset
+train: images/train
+val: images/val
+
+names:
+  0: WBC

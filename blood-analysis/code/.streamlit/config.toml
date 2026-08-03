@@ -1,0 +1,7 @@
+[theme]
+# Clean Medical Blue Theme
+primaryColor = "#005b96"
+backgroundColor = "#ffffff"
+secondaryBackgroundColor = "#f0f4f8"
+textColor = "#333333"
+font = "sans serif"

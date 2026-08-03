@@ -1,0 +1,18 @@
+# Secret Keys (Very Important!)
+*.env
+app.env
+groq/app.env
+
+# Datasets and Images (Too big for GitHub)
+dataset/
+images/
+JPEGImages/
+classification/images/
+
+# Big Model Weights
+*.pt
+*.pth
+
+# Junk files
+.DS_Store
+__pycache__/

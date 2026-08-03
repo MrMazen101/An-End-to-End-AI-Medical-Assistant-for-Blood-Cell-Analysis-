@@ -1,0 +1,14 @@
+artifact_uri: file:C:/Users/asus/Documents/GitHub/Projects/cv/3/object_detection/runs/mlflow/522536656550779757/63be98cb59af40e4ba7186124ec2b376/artifacts
+end_time: 1783867605338
+entry_point_name: ''
+experiment_id: '522536656550779757'
+lifecycle_stage: active
+run_id: 63be98cb59af40e4ba7186124ec2b376
+run_name: wbc_detect-4
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1783867441149
+status: 3
+tags: []
+user_id: asus
