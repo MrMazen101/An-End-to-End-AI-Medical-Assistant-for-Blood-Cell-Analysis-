@@ -10,21 +10,50 @@ An end-to-end computer vision and generative AI pipeline for automated blood cel
 
 This project was built to assist medical professionals by automating the tedious process of counting and classifying white blood cells (WBCs) and providing an instant, AI-generated diagnostic summary based on the results.
 
-## 🚀 Key Features
+## 🎥 Live Demo
 
-*   **🔍 Object Detection:** Utilizes a custom-trained **YOLOv8** model to accurately detect and draw bounding boxes around White Blood Cells in microscopic blood sample images.
-*   **🧪 Image Classification:** Employs a **ResNet18** Convolutional Neural Network (CNN) built with PyTorch to classify detected cells into four distinct categories: *Neutrophil, Eosinophil, Monocyte, and Lymphocyte*.
-*   **🤖 Generative AI Diagnostics:** Integrates the **Groq API** (running LLaMA 3.1 8B) to instantly read the cell counts and generate a professional, context-aware medical summary for the doctor.
-*   **📊 Interactive Dashboard:** A premium, responsive UI built with **Streamlit**, featuring custom CSS styling, data visualization, and an intuitive 3-step pipeline.
+**[🌐 Click here to view the live Streamlit App Demo!](https://your-app-name.streamlit.app/)**
+*(Note to developer: Put your real Streamlit Cloud link in the line above if you deploy it!)*
 
-## 🧠 Architecture Workflow
+**App Preview:**
+*(Replace the line below with a screenshot or GIF of your app!)*
+`![App Demo](screenshot.png)`
+
+## 🧠 System Architecture
+
+The project uses a 3-step architecture combining Computer Vision and a Large Language Model (LLM).
+
+```mermaid
+graph TD;
+    A[Doctor Uploads Blood Image] -->|Input| B[Streamlit Dashboard];
+    
+    subgraph Computer Vision Pipeline
+    B --> C{YOLOv8 Detection Model};
+    C -->|Detects WBCs| D[Crop Cells];
+    D --> E{PyTorch ResNet18 Model};
+    E -->|Classifies Cell Type| F[Cell Counts];
+    end
+    
+    subgraph Generative AI Pipeline
+    F --> G[Groq API / LLaMA 3.1];
+    G -->|Generates Insight| H[Professional Medical Report];
+    end
+    
+    H -->|Output| B;
+```
 
 1.  **Input:** User uploads a microscopic blood sample image via the UI.
-2.  **Detection (YOLOv8):** The image passes through the detection model to locate all WBCs.
-3.  **Cropping & Classification (ResNet18):** Each detected cell is cropped and passed to the classifier to determine its specific cell type.
-4.  **Aggregation:** The system aggregates the total counts for each cell type.
-5.  **LLM Inference (Groq):** The counts are structured into a prompt and sent to the LLaMA model to generate a medical hypothesis/summary.
-6.  **Output:** The user is presented with the annotated image, statistical charts, and the AI-generated medical report.
+2.  **Detection (YOLOv8):** The image passes through the detection model to locate all White Blood Cells.
+3.  **Cropping & Classification (ResNet18):** Each detected cell is cropped and passed to the classifier to determine its specific cell type (Neutrophil, Eosinophil, Monocyte, and Lymphocyte).
+4.  **Generative AI Diagnostics (Groq):** The aggregated cell counts are sent to the LLaMA model to generate a professional medical summary.
+5.  **Output:** The user is presented with the annotated image, statistical charts, and the AI report.
+
+## 🚀 Key Features
+
+*   **🔍 Object Detection:** Custom-trained **YOLOv8** model to accurately detect and draw bounding boxes around WBCs.
+*   **🧪 Image Classification:** **ResNet18** Convolutional Neural Network (CNN) built with PyTorch.
+*   **🤖 Smart Reports:** Integrates the **Groq API** (running LLaMA 3.1 8B) to instantly read the cell counts and generate context-aware medical notes.
+*   **📊 Interactive Dashboard:** A premium, responsive UI built with **Streamlit**, featuring custom CSS styling and data visualization.
 
 ## 🛠️ Tech Stack
 
@@ -37,8 +66,8 @@ This project was built to assist medical professionals by automating the tedious
 
 1. **Clone the repository:**
    ```bash
-   git clone https://github.com/MrMazen101/Projects.git
-   cd Projects/cv/3
+   git clone https://github.com/MrMazen101/An-End-to-End-AI-Medical-Assistant-for-Blood-Cell-Analysis-
+   cd blood-analysis/code
    ```
 
 2. **Install dependencies:**
