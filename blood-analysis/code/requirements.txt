@@ -1,0 +1,8 @@
+streamlit
+Pillow
+numpy
+torch
+torchvision
+ultralytics
+groq
+python-dotenv
